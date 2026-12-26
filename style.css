@@ -1,0 +1,172 @@
+/* Marquee Ticker */
+        @keyframes tickerScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickerScroll 30s linear infinite;
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* SPA View Fade Transition */
+        .spa-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .spa-view.active {
+            display: block;
+            animation: viewFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes viewFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Active Nav Link */
+        .nav-link.active {
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 3px;
+            border-radius: 9999px;
+            background-color: #FFD600;
+        }
+
+        .blog-filter {
+            border-bottom: 3px solid transparent;
+            color: #6B7280;
+        }
+        .blog-filter.active {
+            border-bottom-color: #FFD600;
+            color: #0A0A0A;
+        }
+
+        /* Adaptive Header over Dark Home Hero */
+        header.hero-transparent {
+            background-color: rgba(10, 10, 10, 0.35);
+            border-bottom-color: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+        }
+        header.hero-transparent .brand-circle {
+            border-color: #FFFFFF;
+            background-color: #FFFFFF;
+            color: #0A0A0A;
+        }
+        header.hero-transparent .brand-circle span.ce-accent {
+            color: #0A0A0A;
+        }
+        header.hero-transparent .brand-wordmark {
+            color: #FFFFFF;
+        }
+        header.hero-transparent .brand-sub {
+            color: rgba(255, 255, 255, 0.78);
+        }
+        header.hero-transparent nav {
+            color: rgba(255, 255, 255, 0.82);
+        }
+        header.hero-transparent .nav-link:hover,
+        header.hero-transparent .nav-link.active {
+            color: #FFFFFF;
+        }
+        header.hero-transparent #mobile-menu-btn {
+            color: #FFFFFF;
+        }
+        header.hero-transparent #mobile-menu-btn:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+        }
+        header.solid-light {
+            background-color: rgba(255, 255, 255, 0.96);
+            border-bottom-color: #E5E7EB;
+            backdrop-filter: blur(12px);
+        }
+        header.solid-light .brand-circle {
+            border-color: #0A0A0A;
+            background-color: #0A0A0A;
+            color: #FFFFFF;
+        }
+        header.solid-light .brand-circle span.ce-accent {
+            color: #FFD600;
+        }
+        header.solid-light .brand-wordmark {
+            color: #0A0A0A;
+        }
+        header.solid-light .brand-sub {
+            color: #6B7280;
+        }
+        header.solid-light nav {
+            color: #6B7280;
+        }
+        header.solid-light .nav-link:hover,
+        header.solid-light .nav-link.active {
+            color: #0A0A0A;
+        }
+        header.solid-light #mobile-menu-btn {
+            color: #0A0A0A;
+        }
+
+        /* Hero Vignette Matching 5th Image */
+        .hero-vignette {
+            background:
+                linear-gradient(90deg, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.52) 45%, rgba(10, 10, 10, 0.12) 100%),
+                linear-gradient(180deg, rgba(10, 10, 10, 0.55) 0%, rgba(10, 10, 10, 0.08) 38%, rgba(10, 10, 10, 0.04) 75%, rgba(10, 10, 10, 0.30) 100%);
+        }
+
+        /* Modal Transitions */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: scale(0.96) translateY(10px);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop.active .modal-panel {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Toast Transition */
+        #toast-notification {
+            transform: translateY(120%);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #toast-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Vehicle & Fundraise Tab Styling */
+        .pill-tab.active {
+            background-color: #0A0A0A;
+            color: #FFD600;
+            border-color: #0A0A0A;
+        }
+
+        /* Custom Range Slider */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #FFD600;
+            border: 3px solid #0A0A0A;
+            cursor: pointer;
+        }

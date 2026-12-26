@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curve Electric | Move Through world. Zero Emissions.</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="script.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    
+
+        <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white text-curveBlack antialiased overflow-x-hidden selection:bg-curveYellow selection:text-curveBlack">
+
+    <!-- STICKY ADAPTIVE NAVBAR -->
+    <header id="site-header" class="fixed top-0 left-0 right-0 z-40 w-full border-b transition-all duration-300 hero-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Left: Circular 'ce' + 'curve ELECTRIC' logo -->
+                <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="brand-circle w-10 h-10 rounded-full border-2 flex items-center justify-center transition-colors">
+                        <span class="font-display font-extrabold text-sm tracking-tighter">c<span class="ce-accent">e</span></span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="brand-wordmark font-display font-extrabold text-2xl italic tracking-tight transition-colors">curve</span>
+                        <span class="brand-sub font-display font-bold text-[11px] tracking-[0.22em] transition-colors">ELECTRIC</span>
+                    </div>
+                </a>
+
+                <!-- Center/Right: Exact 6 Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold transition-colors">
+                    <a href="#home" data-route="home" onclick="navigateTo('home'); return false;" class="nav-link active transition-colors py-1">Home</a>
+                    <a href="#ebike" data-route="ebike" onclick="navigateTo('ebike'); return false;" class="nav-link transition-colors py-1">E-Bike</a>
+                    <a href="#cities" data-route="cities" onclick="navigateTo('cities'); return false;" class="nav-link transition-colors py-1">Cities</a>
+                    <a href="#impact" data-route="impact" onclick="navigateTo('impact'); return false;" class="nav-link transition-colors py-1">Why Curve</a>
+                    <a href="#about" data-route="about" onclick="navigateTo('about'); return false;" class="nav-link transition-colors py-1">About</a>
+                    <a href="#blog" data-route="blog" onclick="navigateTo('blog'); return false;" class="nav-link transition-colors py-1">Blog</a>
+                </nav>
+
+                <!-- Far Right: Electric Yellow 'Ride' CTA + Mobile Hamburger -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-curveYellow hover:bg-curveYellowHover text-curveBlack font-extrabold text-sm transition-all hover:scale-[1.03] active:scale-95 shadow-sm">
+                        Ride
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-full focus:outline-none transition-colors">
+                        <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-curveBorder px-4 pt-3 pb-6 space-y-1 shadow-xl">
+            <a href="#home" data-route="home" onclick="navigateTo('home'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-bold text-curveBlack hover:bg-curveSurface">Home</a>
+            <a href="#ebike" data-route="ebike" onclick="navigateTo('ebike'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-bold text-curveBlack hover:bg-curveSurface">E-Bike</a>
+            <a href="#cities" data-route="cities" onclick="navigateTo('cities'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-bold text-curveBlack hover:bg-curveSurface">Cities</a>
+            <a href="#impact" data-route="impact" onclick="navigateTo('impact'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-bold text-curveBlack hover:bg-curveSurface">Why Curve</a>
+            <a href="#about" data-route="about" onclick="navigateTo('about'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-bold text-curveBlack hover:bg-curveSurface">About</a>
+            <a href="#blog" data-route="blog" onclick="navigateTo('blog'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-bold text-curveBlack hover:bg-curveSurface">Blog</a>
+            <button onclick="openBookingModal(); toggleMobileMenu();" class="w-full mt-3 py-3.5 rounded-full bg-curveYellow text-curveBlack font-extrabold text-center">
+                Ride
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             VIEW 1: HOME (EXACT 5TH IMAGE HERO + CLEAN LIGHT SECTIONS)
+        ========================================================== -->
+        <div id="view-home" class="spa-view active">
+            <!-- Full-Bleed Dark-Gradient Hero Banner -->
+            <section class="relative w-full min-h-[78vh] sm:min-h-[84vh] lg:aspect-[16/9] max-h-[820px] flex items-start bg-curveBlack overflow-hidden">
+                <!-- Background Fleet Photograph with Graceful Fallback -->
+                <img
+                    id="hero-bg-img"
+                    src="ebike.webp"
+                    alt="Curve Electric e-bikes parked beside a green hedge"
+                    onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='image_4b4413.webp';}else{this.onerror=null;this.src='https://placehold.co/1920x1080/141A15/FFD600?text=Curve+Electric+Fleet';}"
+                    class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01] opacity-100"
+                />
+                <!-- Smooth Dark Charcoal Left-and-Top Gradient Overlay -->
+                <div class="hero-vignette absolute inset-0 pointer-events-none"></div>
+
+                <!-- Upper-Left Headline & Dual Pill Buttons (Above the Bikes) -->
+                <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 lg:pt-40 pb-16">
+                    <div class="max-w-xl space-y-7">
+                        <h1 class="font-display text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold leading-[1.04] tracking-tight text-white drop-shadow-sm">
+                            Building cleaner<br>ways to move.
+                        </h1>
+                        <div class="flex flex-wrap items-center gap-4 pt-1">
+                            <button onclick="navigateTo('cities')" class="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/60 backdrop-blur-sm text-white font-bold text-sm sm:text-base transition-all active:scale-95">
+                                Find a Station
+                            </button>
+                            <button onclick="openBookingModal()" class="px-7 py-3.5 rounded-full bg-curveYellow hover:bg-curveYellowHover text-curveBlack font-extrabold text-sm sm:text-base transition-all hover:scale-[1.03] active:scale-95 shadow-lg">
+                                Download the App
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slim Electric Yellow Scrolling Marquee Ticker -->
+            <section class="bg-curveYellow text-curveBlack py-4 border-y border-curveBlack/10 overflow-hidden">
+                <div class="ticker-track flex items-center gap-10 font-display text-base sm:text-lg font-extrabold uppercase tracking-tight">
+                    <span>Shared Electric Rides</span><span class="opacity-35">•</span>
+                    <span>Cleaner Short Trips</span><span class="opacity-35">•</span>
+                    <span>Built for Communities</span><span class="opacity-35">•</span>
+                    <span>Shark Tank India</span><span class="opacity-35">•</span>
+                    <!-- Duplicate for seamless loop -->
+                    <span>Shared Electric Rides</span><span class="opacity-35">•</span>
+                    <span>Cleaner Short Trips</span><span class="opacity-35">•</span>
+                    <span>Built for Communities</span><span class="opacity-35">•</span>
+                    <span>Shark Tank India</span><span class="opacity-35">•</span>
+                </div>
+            </section>
+
+            <!-- Clean 2-Card Teaser Strip Linking to E-Bike & Cities -->
+            <section class="py-16 sm:py-24 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                        <div class="rounded-3xl bg-curveSurface border border-curveBorder p-8 sm:p-12 flex flex-col justify-between hover:shadow-lg transition-shadow">
+                            <div>
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-curveBlack text-curveYellow text-xs font-bold uppercase tracking-wider mb-5">Our Fleet</span>
+                                <h2 class="font-display text-3xl sm:text-4xl font-extrabold mb-3">Explore E-Bikes</h2>
+                                <p class="text-gray-600 text-base sm:text-lg mb-8">Discover the EcoBike Lit and EcoBike Pro lineup — rent from <strong class="text-curveBlack">₹1.5/min</strong> or own starting at <strong class="text-curveBlack">₹24,999</strong>.</p>
+                            </div>
+                            <button onclick="navigateTo('ebike')" class="self-start inline-flex items-center gap-2 font-display font-bold text-curveBlack hover:underline">
+                                View E-Bike Models <span>→</span>
+                            </button>
+                        </div>
+
+                        <div class="rounded-3xl bg-curveYellow/15 border border-curveYellow/60 p-8 sm:p-12 flex flex-col justify-between hover:shadow-lg transition-shadow">
+                            <div>
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-curveYellow text-curveBlack text-xs font-extrabold uppercase tracking-wider mb-5">Network</span>
+                                <h2 class="font-display text-3xl sm:text-4xl font-extrabold mb-3">Cities &amp; Campuses</h2>
+                                <p class="text-gray-700 text-base sm:text-lg mb-8">Convenient docking stations bring shared e-bikes closer to everyday destinations.</p>
+                            </div>
+                            <button onclick="navigateTo('cities')" class="self-start inline-flex items-center gap-2 font-display font-bold text-curveBlack hover:underline">
+                                See Live Stations <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white py-8 sm:py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <img
+                        src="how-to-ride.png"
+                        alt="Curve Electric e-bike ready for a ride"
+                        class="w-full aspect-[16/9] object-cover object-center rounded-3xl shadow-sm"
+                    />
+                </div>
+            </section>
+
+            <!-- Minimal 3-Step Visual "Locate / Unlock / Dock" -->
+            <section class="py-16 sm:py-24 bg-curveSurface border-y border-curveBorder">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight">How to Ride</h2>
+                        <p class="text-gray-600 mt-3 text-base sm:text-lg">Three quick steps to a cleaner commute.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-3xl p-8 border border-curveBorder">
+                            <div class="w-12 h-12 rounded-2xl bg-curveYellow flex items-center justify-center font-display font-extrabold text-xl mb-6">1</div>
+                            <h3 class="font-display text-2xl font-bold mb-2">Locate</h3>
+                            <p class="text-gray-600">Find a nearby Curve Electric docking station.</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-8 border border-curveBorder">
+                            <div class="w-12 h-12 rounded-2xl bg-curveYellow flex items-center justify-center font-display font-extrabold text-xl mb-6">2</div>
+                            <h3 class="font-display text-2xl font-bold mb-2">Unlock</h3>
+                            <p class="text-gray-600">Complete a quick ID check with our docking executive or scan to unlock your ride.</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-8 border border-curveBorder">
+                            <div class="w-12 h-12 rounded-2xl bg-curveYellow flex items-center justify-center font-display font-extrabold text-xl mb-6">3</div>
+                            <h3 class="font-display text-2xl font-bold mb-2">Dock</h3>
+                            <p class="text-gray-600">Enjoy a cleaner ride, then return your e-bike to a Curve station.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-16 sm:py-24 bg-white border-t border-curveBorder">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-2xl mb-10">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-green-800">People, place &amp; planet</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">A greener future, built through better journeys.</h2>
+                        <p class="text-gray-600 leading-relaxed mt-3">Explore the ideas behind our cleaner mobility mission and the stories of people putting it into motion.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <article class="rounded-3xl overflow-hidden border border-curveBorder bg-curveSurface">
+                            <img src="ecobike-lit-orange.png" alt="Curve Electric EcoBike Lit with orange and blue accents" loading="lazy" class="w-full aspect-[16/8] object-contain bg-white">
+                            <div class="p-6 sm:p-8">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-green-800">From About</span>
+                                <h3 class="font-display text-2xl font-extrabold mt-2">Make cleaner movement part of everyday life.</h3>
+                                <p class="text-gray-600 leading-relaxed mt-3">Our work brings practical e-bike sharing together with care for the places and communities we serve.</p>
+                                <button onclick="navigateTo('about')" class="mt-5 font-bold text-curveBlack hover:underline">Meet Curve Electric <span aria-hidden="true">→</span></button>
+                            </div>
+                        </article>
+                        <article class="rounded-3xl overflow-hidden border border-curveBorder bg-curveSurface">
+                            <img src="blog-shark-tank-03.png" alt="Curve Electric founders presenting their e-bike sharing work" loading="lazy" class="w-full aspect-[16/8] object-cover object-center">
+                            <div class="p-6 sm:p-8">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-green-800">From the Blog</span>
+                                <h3 class="font-display text-2xl font-extrabold mt-2">Small trips can help shape cleaner cities.</h3>
+                                <p class="text-gray-600 leading-relaxed mt-3">Read how shared electric rides can make everyday journeys easier while supporting a more people-first future.</p>
+                                <button onclick="navigateTo('blog')" class="mt-5 font-bold text-curveBlack hover:underline">Explore our stories <span aria-hidden="true">→</span></button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Yellow CTA Banner -->
+            <section class="bg-curveYellow text-curveBlack py-16 sm:py-20">
+                <div class="max-w-4xl mx-auto px-4 text-center">
+                    <h2 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight mb-6">Ready to ride ?</h2>
+                    <button onclick="openBookingModal()" class="px-9 py-4 rounded-full bg-curveBlack hover:bg-neutral-800 text-white font-extrabold text-base transition-transform hover:scale-105 active:scale-95">
+                        Ride
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             VIEW 2: E-BIKE (RENAMED FROM VEHICLES — 3 UPLOADED MODELS)
+        ========================================================== -->
+        <div id="view-ebike" class="spa-view pt-28 pb-20 sm:pt-32 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gray-400">Curve Electric × Geekay Fleet</span>
+                        <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight mt-2">E-Bike Lineup</h1>
+                        <p class="text-gray-600 mt-2 max-w-2xl">Built for Indian streets, university campuses, and varied terrain. Rent at <strong>₹1.5/min</strong> or buy direct starting at <strong>₹24,999</strong>.</p>
+                    </div>
+                    <div class="inline-flex flex-wrap bg-curveSurface p-1.5 rounded-full border border-curveBorder gap-1">
+                        <button id="mtab-lit-yellow" onclick="selectEbikeModel('lit-yellow')" class="pill-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-transparent transition-all">EcoBike Lit (Yellow)</button>
+                        <button id="mtab-pro-green" onclick="selectEbikeModel('pro-green')" class="pill-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-transparent text-gray-600 transition-all">EcoBike Pro (Green)</button>
+                        <button id="mtab-lit-orange" onclick="selectEbikeModel('lit-orange')" class="pill-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-transparent text-gray-600 transition-all">EcoBike Lit (Orange/Blue)</button>
+                    </div>
+                </div>
+
+                <!-- Featured Interactive Model Spotlight -->
+                <div class="rounded-3xl bg-curveSurface border border-curveBorder overflow-hidden shadow-sm">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+                        <div class="lg:col-span-6 bg-white p-8 sm:p-12 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-curveBorder min-h-[320px]">
+                            <img
+                                id="spotlight-img"
+                                src="ecobike-lit-yellow.png"
+                                alt="EcoBike Lit with yellow and blue accents"
+                                onerror="this.src='https://placehold.co/640x480/FFFFFF/0A0A0A?text=EcoBike+Lit+(Yellow/Black)';"
+                                class="w-full max-w-md h-72 sm:h-80 object-contain transition-all duration-300"
+                            />
+                        </div>
+                        <div class="lg:col-span-6 p-8 sm:p-12 space-y-6">
+                            <div>
+                                <span id="spotlight-badge" class="inline-block px-3.5 py-1 rounded-full bg-curveYellow text-curveBlack text-xs font-extrabold uppercase tracking-wider mb-3">City &amp; Campus Commuter</span>
+                                <h2 id="spotlight-name" class="font-display text-3xl sm:text-4xl font-extrabold">EcoBike Lit (Yellow/Black)</h2>
+                                <p id="spotlight-desc" class="text-gray-600 mt-2">Nimble city and campus commuter engineered with a 250W BLDC motor, 13Ah battery, dual disc brakes, and front suspension.</p>
+                            </div>
+                            <div id="spotlight-specs" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+                                <div class="bg-white rounded-2xl p-4 border border-curveBorder"><div class="text-xs font-bold uppercase text-gray-400">Motor</div><div class="font-bold text-base mt-0.5">250W BLDC Motor</div></div>
+                                <div class="bg-white rounded-2xl p-4 border border-curveBorder"><div class="text-xs font-bold uppercase text-gray-400">Battery</div><div class="font-bold text-base mt-0.5">13Ah Lithium-Ion</div></div>
+                                <div class="bg-white rounded-2xl p-4 border border-curveBorder"><div class="text-xs font-bold uppercase text-gray-400">Range</div><div class="font-bold text-base mt-0.5">65+ km per charge</div></div>
+                                <div class="bg-white rounded-2xl p-4 border border-curveBorder"><div class="text-xs font-bold uppercase text-gray-400">Safety</div><div class="font-bold text-base mt-0.5">Dual Disc · Front Susp.</div></div>
+                            </div>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <button onclick="openBookingModal()" class="px-7 py-3.5 rounded-full bg-curveBlack text-white font-bold text-sm hover:bg-neutral-800">Book a Ride — ₹1.5/min</button>
+                                <button onclick="openPartnerModal('Buy E-Bike')" class="px-7 py-3.5 rounded-full bg-curveYellow text-curveBlack font-extrabold text-sm hover:bg-curveYellowHover">Buy E-Bike — ₹24,999+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clean 3-Card E-Bike Showcase Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="rounded-3xl bg-white border border-curveBorder overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
+                        <div class="bg-curveSurface/40 p-6 flex items-center justify-center border-b border-curveBorder">
+                            <img src="ecobike-lit-yellow.png" alt="EcoBike Lit with yellow and blue accents" onerror="this.src='https://placehold.co/480x360/F4F5F6/0A0A0A?text=EcoBike+Lit+Yellow';" class="w-full h-52 object-contain"/>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400">City &amp; Campus Commuter</span>
+                                <h3 class="font-display text-xl font-extrabold mt-1">EcoBike Lit (Yellow/Black)</h3>
+                                <p class="text-sm text-gray-600 mt-2">250W BLDC Motor · 13Ah Battery · 65+ km range · Dual disc brakes · Front suspension.</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-curveBorder">
+                                <span class="font-bold text-sm">₹1.5/min <span class="text-gray-400 font-normal">· ₹24,999+</span></span>
+                                <button onclick="selectEbikeModel('lit-yellow'); window.scrollTo({top:0, behavior:'smooth'});" class="text-xs font-extrabold px-4 py-2 rounded-full bg-curveSurface hover:bg-curveYellow transition-colors">Inspect</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="rounded-3xl bg-white border border-curveBorder overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
+                        <div class="bg-curveSurface/40 p-6 flex items-center justify-center border-b border-curveBorder">
+                            <img src="ecobike-pro-green.png" alt="EcoBike Pro with green accents" onerror="this.src='https://placehold.co/480x360/F4F5F6/0A0A0A?text=EcoBike+Pro+Green';" class="w-full h-52 object-contain"/>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400">Hill &amp; Performance Model</span>
+                                <h3 class="font-display text-xl font-extrabold mt-1">EcoBike Pro (Green/Black)</h3>
+                                <p class="text-sm text-gray-600 mt-2">Geared drivetrain · 250W BLDC Rear Hub · 13Ah Panasonic Cells · 65+ km range · Up to 25 km/h.</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-curveBorder">
+                                <span class="font-bold text-sm">₹1.5/min <span class="text-gray-400 font-normal">· ₹24,999+</span></span>
+                                <button onclick="selectEbikeModel('pro-green'); window.scrollTo({top:0, behavior:'smooth'});" class="text-xs font-extrabold px-4 py-2 rounded-full bg-curveSurface hover:bg-curveYellow transition-colors">Inspect</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="rounded-3xl bg-white border border-curveBorder overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
+                        <div class="bg-curveSurface/40 p-6 flex items-center justify-center border-b border-curveBorder">
+                            <img src="ecobike-lit-orange.png" alt="EcoBike Lit with orange and blue accents" onerror="this.src='https://placehold.co/480x360/F4F5F6/0A0A0A?text=EcoBike+Lit+Orange/Blue';" class="w-full h-52 object-contain"/>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400">Everyday Smart Ride</span>
+                                <h3 class="font-display text-xl font-extrabold mt-1">EcoBike Lit (Orange/Blue/Black)</h3>
+                                <p class="text-sm text-gray-600 mt-2">GPS-enabled &amp; geo-fenced · Swappable battery · ₹1.5/min rental or starting ₹24,999 D2C.</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-curveBorder">
+                                <span class="font-bold text-sm">₹1.5/min <span class="text-gray-400 font-normal">· ₹24,999+</span></span>
+                                <button onclick="selectEbikeModel('lit-orange'); window.scrollTo({top:0, behavior:'smooth'});" class="text-xs font-extrabold px-4 py-2 rounded-full bg-curveSurface hover:bg-curveYellow transition-colors">Inspect</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             VIEW 3: CITIES (DEDICATED VIEW)
+        ========================================================== -->
+        <div id="view-cities" class="spa-view pt-28 pb-20 sm:pt-32 bg-white">
+                <!-- Pricing Breakdown -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+                    <div class="rounded-3xl bg-white border border-curveBorder p-8">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-gray-400">On-Demand Rentals</div>
+                        <div class="font-display text-4xl font-extrabold mt-2">₹1.5 <span class="text-lg font-semibold text-gray-500">/ minute</span></div>
+                        <p class="text-gray-600 text-sm mt-3">Assisted by dedicated docking executives at our stations for fast ID verification and seamless returns.</p>
+                    </div>
+                    <div class="rounded-3xl bg-white border border-curveBorder p-8">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-gray-400">D2C Sales &amp; Conversions</div>
+                        <div class="font-display text-4xl font-extrabold mt-2">₹24,999 <span class="text-lg font-semibold text-gray-500">starting</span></div>
+                        <p class="text-gray-600 text-sm mt-3">Direct-to-consumer electric bikes and conversion kits built for everyday commuters and campuses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             VIEW 3: CITIES (DEDICATED VIEW)
+        ========================================================== -->
+        <div id="view-cities" class="spa-view py-14 sm:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gray-400">Network Coverage</span>
+                    <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight mt-2">Cities &amp; Campuses</h1>
+                    <p class="text-gray-600 text-lg mt-3 max-w-2xl">Building shared e-bike access for city commutes and campus travel, in partnership with local communities.</p>
+                </div>
+
+                <!-- Live Operations -->
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-green-700 bg-green-50 border border-green-200 px-3.5 py-1.5 rounded-full mb-5">
+                        <span class="w-2 h-2 rounded-full bg-green-500"></span> Live Operations
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="rounded-3xl bg-curveSurface border border-curveBorder p-8">
+                            <div class="font-display text-2xl font-extrabold">Docking Network</div>
+                            <div class="font-bold mt-1">Live station access</div>
+                            <p class="text-sm text-gray-600 mt-2">Convenient pickup and return points, supported by local operating partners.</p>
+                        </div>
+                        <div class="rounded-3xl bg-curveSurface border border-curveBorder p-8">
+                            <div class="font-display text-2xl font-extrabold">E-Bike Fleet</div>
+                            <div class="font-bold mt-1">Connected, shared mobility</div>
+                            <p class="text-sm text-gray-600 mt-2">GPS-enabled, geo-fenced bikes designed for varied weather and daily city commutes.</p>
+                        </div>
+                        <div class="rounded-3xl bg-curveYellow p-8">
+                            <div class="font-display text-2xl font-extrabold">Campus Mobility</div>
+                            <div class="font-bold mt-1">Greener journeys for students</div>
+                            <p class="text-sm text-curveBlack/80 mt-2">Growing university and transit partnerships across India.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- To Be Deployed -->
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold mb-5">Campus &amp; Metro Expansion Pipeline</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Placeholder for future campus deployments 
+                        <div class="rounded-2xl bg-white border border-curveBorder p-5 font-bold">NIT Srinagar</div>
+                        <div class="rounded-2xl bg-white border border-curveBorder p-5 font-bold">BITS Pilani Hyderabad</div>
+                        <div class="rounded-2xl bg-white border border-curveBorder p-5 font-bold">IIT Bombay</div>
+                        <div class="rounded-2xl bg-white border border-curveBorder p-5 font-bold">Lovely Professional University</div>
+                        <div class="rounded-2xl bg-white border border-curveBorder p-5 font-bold">Hyderabad Metro Rail</div>
+                        <div class="rounded-2xl bg-white border border-curveBorder p-5 font-bold">University of Kashmir</div>
+                        <div class="rounded-2xl bg-white border border-curveBorder p-5 font-bold">Central University of Kashmir</div>
+                        <div class="rounded-2xl bg-white border border-curveBorder p-5 font-bold">The Nature University</div>
+                    -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- IMPACT -->
+        <div id="view-impact" class="spa-view bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 sm:pt-32 space-y-16 sm:space-y-20">
+                <section class="grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-3xl bg-curveBlack">
+                    <div class="flex items-center p-7 sm:p-10 lg:p-14">
+                        <div class="max-w-xl text-white">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-curveYellow text-curveBlack text-xs font-extrabold uppercase tracking-wider">Why Curve · Clean mobility</span>
+                            <h1 class="font-display text-4xl sm:text-5xl xl:text-6xl font-extrabold leading-tight tracking-tight mt-5">Every ride moves us toward a cleaner future.</h1>
+                            <p class="text-gray-200 text-base sm:text-lg leading-relaxed mt-5">We make shared electric rides a practical choice for everyday trips—helping people move with less noise, less congestion, and fewer tailpipe emissions.</p>
+                            <div class="flex flex-wrap gap-3 mt-7">
+                                <button onclick="document.getElementById('impact-principles').scrollIntoView({behavior:'smooth'})" class="px-6 py-3 rounded-full bg-curveYellow text-curveBlack font-extrabold text-sm hover:bg-curveYellowHover">Our principles</button>
+                                <button onclick="navigateTo('ebike')" class="px-6 py-3 rounded-full border border-white/70 text-white font-bold text-sm hover:bg-white/10">Explore our e-bikes</button>
+                            </div>
+                        </div>
+                    </div>
+                    <img src="impact-community-lakewide.png" alt="Curve Electric team gathered beside a green lakeside park" class="w-full h-full min-h-[280px] sm:min-h-[380px] lg:min-h-[520px] object-cover object-center">
+                </section>
+
+                <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+                    <img src="ecobike-pro-green.png" alt="Curve Electric Pro e-bike with green accents" loading="lazy" class="w-full aspect-[4/3] object-contain rounded-3xl bg-curveSurface">
+                    <div class="max-w-xl">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gray-400">Why E-Bikes Matter</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">Small trips can make a meaningful difference.</h2>
+                        <p class="text-gray-600 leading-relaxed mt-5">Short city and campus journeys are a chance to make movement more active and less dependent on fuel-powered vehicles. A shared e-bike can give riders a practical alternative while helping reduce traffic, noise, and tailpipe emissions.</p>
+                        <p class="text-gray-600 leading-relaxed mt-4">Our goal is to make that choice convenient: bikes people can find, stations close to where they travel, and local teams supporting the service.</p>
+                    </div>
+                </section>
+
+                <section id="impact-principles" class="scroll-mt-24">
+                    <div class="max-w-2xl mb-8">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gray-400">The Way We Work</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">Our shared principles.</h2>
+                        <p class="text-gray-600 leading-relaxed mt-3">The choices behind every bike, station, and partnership should make mobility work better for people and the planet.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <article class="rounded-3xl border border-curveBorder overflow-hidden bg-white">
+                            <img src="impact-nature-pledge.png" alt="Green plants and trees beside a lake during a community climate action" loading="lazy" class="w-full aspect-[4/3] object-cover bg-curveSurface">
+                            <div class="p-6"><h3 class="font-display text-xl font-extrabold">Sustainability</h3><p class="text-sm text-gray-600 leading-relaxed mt-2">Choose electric mobility for everyday trips and help reduce transport emissions over time.</p></div>
+                        </article>
+                        <article class="rounded-3xl border border-curveBorder overflow-hidden bg-white">
+                            <img src="about-riders.png" alt="A woman and a man riding bicycles along a waterfront path" loading="lazy" class="w-full aspect-[4/3] object-cover bg-curveSurface">
+                            <div class="p-6"><h3 class="font-display text-xl font-extrabold">Safety &amp; Care</h3><p class="text-sm text-gray-600 leading-relaxed mt-2">Put rider confidence first through responsible riding, dependable equipment, and attentive local operations.</p></div>
+                        </article>
+                        <article class="rounded-3xl border border-curveBorder overflow-hidden bg-white">
+                            <img src="impact-community-team.png" alt="The Curve Electric team gathered beside the lake" loading="lazy" class="w-full aspect-[4/3] object-cover bg-curveSurface">
+                            <div class="p-6"><h3 class="font-display text-xl font-extrabold">Community</h3><p class="text-sm text-gray-600 leading-relaxed mt-2">Listen to the people who use and support the service, and grow with local partners.</p></div>
+                        </article>
+                        <article class="rounded-3xl border border-curveBorder overflow-hidden bg-white">
+                            <img src="ecobike-lit-yellow.png" alt="Curve Electric EcoBike Lit with yellow and blue accents" loading="lazy" class="w-full aspect-[4/3] object-contain bg-curveSurface">
+                            <div class="p-6"><h3 class="font-display text-xl font-extrabold">Useful Innovation</h3><p class="text-sm text-gray-600 leading-relaxed mt-2">Use GPS-enabled technology and simple station-based access to make shared mobility easier to use.</p></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="rounded-3xl bg-curveSurface p-6 sm:p-10 lg:p-12">
+                    <div class="max-w-2xl mb-8">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gray-500">What We Aim To Do</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">Turn our principles into progress.</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <article class="rounded-2xl bg-white overflow-hidden">
+                            <img src="impact-safe-riders.png" alt="Men and women riding Curve Electric bikes together" loading="lazy" class="w-full aspect-[4/3] object-cover object-[center_55%]">
+                            <div class="p-6 sm:p-7">
+                                <h3 class="font-display text-xl font-extrabold">Make short trips cleaner</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed mt-2">Offer shared e-bikes as a practical alternative for local commutes, campus travel, and other short journeys.</p>
+                            </div>
+                        </article>
+                        <article class="rounded-2xl bg-white overflow-hidden">
+                            <img src="impact-docking-station.png" alt="Curve Electric e-bikes lined up at a docking station" loading="lazy" class="w-full aspect-[4/3] object-cover object-[center_75%]">
+                            <div class="p-6 sm:p-7">
+                                <h3 class="font-display text-xl font-extrabold">Make access easier</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed mt-2">Build a convenient station network that helps students, commuters, and visitors get where they need to go.</p>
+                            </div>
+                        </article>
+                        <article class="rounded-2xl bg-white overflow-hidden">
+                            <img src="impact-community-green.png" alt="A community group seen from a distance in a leafy public space" loading="lazy" class="w-full aspect-[4/3] object-cover object-center">
+                            <div class="p-6 sm:p-7">
+                                <h3 class="font-display text-xl font-extrabold">Grow with local communities</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed mt-2">Work with campuses and city partners while creating opportunities for local operators and service teams.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="relative isolate overflow-hidden rounded-3xl bg-curveBlack text-white">
+                    <img src="about-pledge-signing.png" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-[center_30%]">
+                    <div class="absolute inset-0 bg-gradient-to-r from-curveBlack/85 via-curveBlack/75 to-curveBlack/55"></div>
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-6 sm:p-10">
+                        <div class="max-w-xl">
+                            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-curveYellow">Community Climate Action</span>
+                            <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">Progress that puts people and the planet first.</h2>
+                            <p class="text-gray-200 leading-relaxed mt-4">Cleaner transport is built through everyday choices, thoughtful operations, and partnerships that make greener journeys easier to choose.</p>
+                            <p class="font-semibold text-white mt-4">Better journeys begin with people who care.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <article class="relative isolate min-h-56 overflow-hidden rounded-2xl">
+                                <img src="impact-ride-community.png" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center">
+                                <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/25 to-black/10"></div>
+                                <div class="relative z-10 flex min-h-56 flex-col justify-start p-5">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-white/80">A better choice</span>
+                                    <p class="font-display text-xl font-extrabold mt-2">Ride electric for short trips.</p>
+                                </div>
+                            </article>
+                            <article class="relative isolate min-h-56 overflow-hidden rounded-2xl">
+                                <img src="impact-tree-planting.png" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center">
+                                <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/20 to-black/20"></div>
+                                <div class="relative z-10 flex min-h-56 flex-col justify-start p-5">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-white/80">A shared goal</span>
+                                    <p class="font-display text-xl font-extrabold mt-2">Cleaner, greener places to live.</p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ABOUT -->
+        <div id="view-about" class="spa-view bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 sm:pt-32 space-y-16 sm:space-y-20">
+                <section class="space-y-7">
+                    <div class="max-w-3xl">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gray-400">Who We Are</span>
+                        <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight mt-3">Built for cleaner journeys.</h1>
+                        <p class="text-gray-600 text-lg leading-relaxed mt-5">
+                            Curve Electric started in <strong>May 2022</strong>, founded by <strong>Sheikh Yameen</strong> and <strong>Zubair Ahmad Bhat</strong>. Our public e-bike sharing service launched in Srinagar in <strong>January 2023</strong>, making everyday short-distance travel cleaner, easier, and more affordable.
+                        </p>
+                    </div>
+                    <img src="about-hero.png" alt="Curve Electric team and e-bikes" class="w-full aspect-[16/7] object-cover object-center rounded-3xl bg-curveSurface">
+                </section>
+
+                <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="ecobike-lit-orange.png" alt="Curve Electric EcoBike Lit with orange and blue accents" loading="lazy" class="col-span-2 w-full aspect-[16/8] object-contain rounded-3xl bg-white">
+                        <img src="about-fleet.png" alt="Curve Electric e-bikes lined up at a docking station" loading="lazy" class="col-span-2 sm:col-span-1 w-full aspect-[4/3] object-cover rounded-2xl bg-curveSurface">
+                        <div class="col-span-2 sm:col-span-1 rounded-2xl bg-curveYellow p-6 flex flex-col justify-center">
+                            <span class="font-display text-3xl font-extrabold">Pick. Drop. Pay.</span>
+                            <span class="text-sm font-semibold mt-2">A simple way to move around the city.</span>
+                        </div>
+                    </div>
+                    <div class="max-w-xl">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gray-400">What We Do</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">Shared rides, made for everyday life.</h2>
+                        <p class="text-gray-600 leading-relaxed mt-5">
+                            We build and operate a public e-bike sharing network for daily commutes, campus trips, and short journeys. GPS-enabled bikes, convenient stations, and local teams bring the service together—so more people can choose a cleaner ride.
+                        </p>
+                        <p class="text-gray-600 leading-relaxed mt-4">
+                            Our ambition is to bring practical, terrain-ready mobility to campuses and communities across India.
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="max-w-2xl mb-8">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gray-400">What Guides Us</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">Four ways we move forward.</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <article class="rounded-3xl border border-curveBorder overflow-hidden bg-white">
+                            <img src="about-pledge-signing.png" alt="A community member signing a Curve Electric climate pledge" loading="lazy" class="w-full aspect-[4/3] object-cover bg-curveSurface">
+                            <div class="p-6">
+                                <h3 class="font-display text-xl font-extrabold">Sustainability</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed mt-2">Make short trips cleaner and connect everyday mobility with care for the places we call home.</p>
+                            </div>
+                        </article>
+                        <article class="rounded-3xl border border-curveBorder overflow-hidden bg-white">
+                            <img src="ecobike-pro-green.png" alt="Curve Electric Pro e-bike with green accents" loading="lazy" class="w-full aspect-[4/3] object-contain bg-curveSurface">
+                            <div class="p-6">
+                                <h3 class="font-display text-xl font-extrabold">Safety</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed mt-2">We focus on dependable bikes, responsible riding, and clear guidance to help people feel confident on every trip.</p>
+                            </div>
+                        </article>
+                        <article class="rounded-3xl border border-curveBorder overflow-hidden bg-white">
+                            <img src="about-riders.png" alt="People riding bicycles along a waterfront path" loading="lazy" class="w-full aspect-[4/3] object-cover bg-curveSurface">
+                            <div class="p-6">
+                                <h3 class="font-display text-xl font-extrabold">Community</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed mt-2">Local teams, students, partners, and riders are at the heart of how we serve and grow.</p>
+                            </div>
+                        </article>
+                        <article class="rounded-3xl border border-curveBorder overflow-hidden bg-white">
+                            <img src="impact-docking-station.png" alt="Curve Electric e-bikes at a shared docking station" loading="lazy" class="w-full aspect-[4/3] object-cover object-[center_75%] bg-curveSurface">
+                            <div class="p-6">
+                                <h3 class="font-display text-xl font-extrabold">Innovation</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed mt-2">GPS-enabled bikes and a dock-based network help make shared electric mobility practical and accessible.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center rounded-3xl bg-curveBlack text-white p-5 sm:p-8 lg:p-10">
+                    <img src="about-team.png" alt="The Curve Electric team together outdoors" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-2xl">
+                    <div class="py-2 lg:py-6">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-curveYellow">People Make The Ride</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">Without our team, nothing moves.</h2>
+                        <p class="text-gray-300 leading-relaxed mt-5">
+                            Every bike ready to ride, every station supported, and every new idea depends on people working together. Our operators, technicians, engineers, campus partners, and founders make this mission real every day.
+                        </p>
+                        <p class="font-display text-xl font-bold text-curveYellow mt-5">Without the team, none of this is possible.</p>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gray-400">The People Behind Curve</span>
+                            <h2 class="font-display text-3xl font-extrabold mt-2">Our Core Team</h2>
+                        </div>
+                        <p class="text-sm text-gray-500 max-w-md">A shared mission, carried forward by people with different skills and one common purpose.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                        <div class="rounded-3xl bg-curveSurface border border-curveBorder p-6"><div class="w-11 h-11 rounded-full bg-curveBlack text-curveYellow font-bold flex items-center justify-center mb-4">SY</div><div class="font-bold">Sheikh Yameen</div><div class="text-xs text-gray-500 mt-0.5">CEO &amp; Founder</div></div>
+                        <div class="rounded-3xl bg-curveSurface border border-curveBorder p-6"><div class="w-11 h-11 rounded-full bg-curveBlack text-curveYellow font-bold flex items-center justify-center mb-4">ZB</div><div class="font-bold">Zubair Ahmad Bhat</div><div class="text-xs text-gray-500 mt-0.5">COO &amp; Co-Founder</div></div>
+                        <div class="rounded-3xl bg-curveSurface border border-curveBorder p-6"><div class="w-11 h-11 rounded-full bg-curveBlack text-curveYellow font-bold flex items-center justify-center mb-4">DM</div><div class="font-bold">Er. Daniya Maqbool</div><div class="text-xs text-gray-500 mt-0.5">HR &amp; Head of R&amp;D</div></div>
+                        <div class="rounded-3xl bg-curveSurface border border-curveBorder p-6"><div class="w-11 h-11 rounded-full bg-curveBlack text-curveYellow font-bold flex items-center justify-center mb-4">MS</div><div class="font-bold">Mujtab A Shafi</div><div class="text-xs text-gray-500 mt-0.5">Head of Distribution</div></div>
+                        <div class="rounded-3xl bg-curveSurface border border-curveBorder p-6"><div class="w-11 h-11 rounded-full bg-curveBlack text-curveYellow font-bold flex items-center justify-center mb-4">MW</div><div class="font-bold">Muneeb Wafai</div><div class="text-xs text-gray-500 mt-0.5">Senior Developer</div></div>
+                    </div>
+                </section>
+
+                <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="max-w-xl">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gray-400">Beyond The Ride</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">Cleaner journeys. A greener future.</h2>
+                        <p class="text-gray-600 leading-relaxed mt-4">Our community climate-action drive brings people together to care for the places we call home. We believe progress means making mobility better while building a stronger connection to our communities and environment.</p>
+                    </div>
+                    <img src="impact-nature-pledge.png" alt="A green park and tree-lined lake supporting the community climate-action message" loading="lazy" class="w-full aspect-[16/9] object-cover rounded-3xl bg-curveSurface">
+                </section>
+
+                <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="rounded-3xl bg-curveSurface border border-curveBorder p-8">
+                        <h2 class="font-display text-xl font-bold mb-4">Advisors</h2>
+                        <ul class="space-y-3 text-sm">
+                            <li><strong>Anuj Sharma</strong> — Alsisar Impact</li>
+                            <li><strong>Shahid Mir</strong> — Greenovator Incubation Foundation, NIT Srinagar</li>
+                        </ul>
+                    </div>
+                    <div class="rounded-3xl bg-curveSurface border border-curveBorder p-8">
+                        <h2 class="font-display text-xl font-bold mb-4">Press &amp; Partners</h2>
+                        <p class="text-sm text-gray-600 leading-relaxed">Shark Tank India · Greater Kashmir · Kashmir Observer · Startup Pedia · Srinagar Smart City Limited (SSCL) · The Nature University</p>
+                    </div>
+                </section>
+
+                <section class="rounded-3xl bg-curveYellow p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em]">Stay Connected</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">The Curve Electric newsletter</h2>
+                        <p class="text-curveBlack/75 leading-relaxed mt-3">Get occasional updates on clean mobility, our campus journeys, and community initiatives.</p>
+                    </div>
+                    <form onsubmit="submitNewsletter(event)" class="space-y-3">
+                        <label for="newsletter-email" class="block text-sm font-bold">Your email address</label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input id="newsletter-email" type="email" required autocomplete="email" placeholder="you@example.com" class="min-w-0 flex-1 rounded-full border border-curveBlack/15 px-5 py-3.5 text-sm bg-white outline-none focus:border-curveBlack">
+                            <button type="submit" class="px-7 py-3.5 rounded-full bg-curveBlack text-white font-extrabold text-sm hover:bg-neutral-800">Subscribe</button>
+                        </div>
+                        <p class="text-xs text-curveBlack/70">This opens a pre-filled email request to our team; send it to ask to join the newsletter.</p>
+                    </form>
+                </section>
+            </div>
+        </div>
+
+        <!-- NEWSROOM -->
+        <div id="view-blog" class="spa-view bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 sm:pt-32">
+                <header class="text-center border-b border-curveBorder">
+                    <p class="text-sm sm:text-base font-extrabold uppercase tracking-[0.35em]">Curve Electric</p>
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mt-2">THE CURVE JOURNAL</h1>
+                    <p class="text-gray-500 mt-2">News, people, and progress from Kashmir and beyond</p>
+                    <nav aria-label="Newsroom categories" class="mt-7 flex flex-wrap justify-center gap-x-8 gap-y-3">
+                        <button type="button" class="blog-filter active py-3 text-sm font-semibold" data-blog-filter="all" aria-pressed="true">Newsroom</button>
+                        <button type="button" class="blog-filter py-3 text-sm font-semibold" data-blog-filter="press" aria-pressed="false">Press &amp; Milestones</button>
+                        <button type="button" class="blog-filter py-3 text-sm font-semibold" data-blog-filter="campus" aria-pressed="false">Campus Stories</button>
+                        <button type="button" class="blog-filter py-3 text-sm font-semibold" data-blog-filter="impact" aria-pressed="false">Community &amp; Impact</button>
+                    </nav>
+                </header>
+
+                <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.9fr)_minmax(280px,0.9fr)] gap-10 lg:gap-12 pt-8">
+                    <article aria-live="polite">
+                        <img id="blog-feature-image" src="" alt="" class="w-full aspect-[16/9] object-cover object-center rounded-3xl bg-curveSurface">
+                        <div class="pt-6">
+                            <span id="blog-feature-category" class="text-xs font-extrabold uppercase tracking-wider text-green-700"></span>
+                            <h2 id="blog-feature-title" class="font-display text-2xl sm:text-3xl font-bold leading-tight mt-3"></h2>
+                            <p id="blog-feature-body" class="text-gray-700 text-base sm:text-lg leading-relaxed mt-4"></p>
+                            <blockquote id="blog-feature-quote" class="hidden mt-5 border-l-4 border-curveYellow pl-5 font-display text-lg sm:text-xl font-bold leading-relaxed"></blockquote>
+                            <p id="blog-feature-caption" class="hidden text-sm text-gray-500 italic mt-4"></p>
+                        </div>
+                        <section id="blog-gallery-section" class="hidden mt-8" aria-label="Story photo gallery">
+                            <h3 class="font-display text-lg font-bold mb-4">Photo gallery</h3>
+                            <div id="blog-gallery" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                        </section>
+                    </article>
+
+                    <aside>
+                        <div class="flex items-center justify-between border-b border-curveBorder pb-4">
+                            <h2 class="font-display text-lg font-extrabold uppercase">Most Recent</h2>
+                            <span id="blog-story-count" class="text-xs font-semibold text-gray-400"></span>
+                        </div>
+                        <div id="blog-recent-list" class="divide-y divide-curveBorder"></div>
+                        <p id="blog-empty-state" class="hidden text-sm text-gray-500 py-6">No other stories in this category yet.</p>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MINIMAL DARK FOOTER -->
+    <footer class="bg-curveBlack text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div>
+                <span class="font-display font-extrabold italic text-lg">curve</span>
+                <span class="font-display font-bold text-xs tracking-[0.2em] text-curveYellow ml-1">ELECTRIC</span>
+                <span class="text-gray-500 ml-3">India · curveelectric.com</span>
+            </div>
+            <div class="text-gray-400">
+                heaventurewp@gmail.com · +91 9596166587
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOK A RIDE MODAL -->
+    <div id="booking-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'booking-modal')">
+        <div class="modal-panel bg-white text-curveBlack rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeModal('booking-modal')" aria-label="Close" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-curveSurface hover:bg-gray-200 font-bold">✕</button>
+            <h3 class="font-display text-2xl font-extrabold mb-5">Book a Ride</h3>
+            <div class="space-y-4">
+                <div>
+                    <label for="station-select" class="block text-sm font-bold mb-1.5">Select Station</label>
+                    <select id="station-select" class="w-full rounded-xl border border-curveBorder px-4 py-3 text-sm font-semibold bg-white outline-none focus:border-curveBlack">
+                        <option>Dal Lake Boulevard — Srinagar</option>
+                        <option>NIT Srinagar Campus</option>
+                        <option>Lal Chowk Hub — Srinagar</option>
+                        <option>Ganderbal Station</option>
+                    </select>
+                </div>
+                <div>
+                    <div class="flex justify-between text-sm font-bold mb-1.5"><span>Duration</span><span id="dur-out">60 mins</span></div>
+                    <input id="dur-slider" type="range" min="15" max="180" step="15" value="60" oninput="updateFare()" class="w-full h-2 bg-gray-200 rounded-lg appearance-none">
+                </div>
+                <div class="rounded-2xl bg-curveSurface p-4 flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase text-gray-500">Estimated Fare</span>
+                    <span id="fare-out" class="font-display text-3xl font-extrabold">₹90</span>
+                </div>
+                <button onclick="confirmBooking()" class="w-full py-3.5 rounded-full bg-curveYellow hover:bg-curveYellowHover text-curveBlack font-extrabold">Continue on WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARTNER / INVEST MODAL -->
+    <div id="partner-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeOnBackdrop(event, 'partner-modal')">
+        <div class="modal-panel bg-white text-curveBlack rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeModal('partner-modal')" aria-label="Close" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-curveSurface hover:bg-gray-200 font-bold">✕</button>
+            <h3 class="font-display text-2xl font-extrabold mb-1">Partner / Contact</h3>
+            <p class="text-xs text-gray-500 mb-5">heaventurewp@gmail.com · WhatsApp: +91 9906655665 · curveelectric.com</p>
+            <div class="space-y-4">
+                <select id="inquiry-type" class="w-full rounded-xl border border-curveBorder px-4 py-3 text-sm font-semibold bg-white outline-none focus:border-curveBlack">
+                    <option>Buy E-Bike</option>
+                    <option>Campus MoU</option>
+                    <option>Press / Collaboration</option>
+                    <option>Investor</option>
+                </select>
+                <input id="inquiry-contact" type="text" placeholder="Your Name & Email / Phone" class="w-full rounded-xl border border-curveBorder px-4 py-3 text-sm outline-none focus:border-curveBlack">
+                <button onclick="submitInquiry()" class="w-full py-3.5 rounded-full bg-curveBlack text-curveYellow font-extrabold">Continue on WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 bg-curveBlack text-white border-2 border-curveYellow rounded-2xl px-5 py-3.5 shadow-2xl text-sm font-semibold flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-curveYellow"></span>
+        <span id="toast-msg">Done!</span>
+    </div>
+
+    
+</body>
+</html>
